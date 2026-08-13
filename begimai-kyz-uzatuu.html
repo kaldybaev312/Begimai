@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бегимай — Кыз Узатуу</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Cardo:ital@0;1&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush: #f7e4e4;
+    --blush-deep: #f0cfd4;
+    --rose: #d99aa3;
+    --rose-deep: #c17b8a;
+    --rose-line: #e3b3bb;
+    --cream: #fdf6f2;
+    --gold: #c9a15a;
+    --gold-soft: #e3cfa0;
+    --ink: #5c3d42;
+    --ink-soft: #8a6469;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:
+      radial-gradient(ellipse 90% 50% at 50% 0%, var(--blush) 0%, var(--cream) 55%),
+      var(--cream);
+    color:var(--ink);
+    font-family:'Cardo', serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* floating petals */
+  .petal{
+    position:fixed;
+    top:-5vh;
+    pointer-events:none;
+    opacity:.55;
+    z-index:0;
+    animation:fall linear infinite;
+  }
+  .petal svg{ width:100%; height:100%; display:block; }
+  @keyframes fall{
+    0%{ transform:translateY(-10vh) translateX(0) rotate(0deg); }
+    100%{ transform:translateY(110vh) translateX(var(--drift,30px)) rotate(360deg); }
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width:640px;
+    margin:0 auto;
+    padding:64px 24px 90px;
+  }
+
+  /* ornament divider */
+  .ornament{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin:28px 0;
+    opacity:0;
+    animation:reveal 1s ease forwards;
+  }
+  .ornament .line{ width:52px; height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .ornament svg{ width:22px; height:22px; }
+
+  @keyframes reveal{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .fade{ opacity:0; animation:reveal 1s ease forwards; }
+  .d1{ animation-delay:.1s; }
+  .d2{ animation-delay:.35s; }
+  .d3{ animation-delay:.6s; }
+  .d4{ animation-delay:.85s; }
+  .d5{ animation-delay:1.1s; }
+  .d6{ animation-delay:1.35s; }
+
+  header{ text-align:center; }
+
+  .eyebrow{
+    font-family:'Marcellus', serif;
+    letter-spacing:.42em;
+    font-size:11px;
+    text-transform:uppercase;
+    color:var(--rose-deep);
+  }
+
+  .kicker{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:20px;
+    color:var(--ink-soft);
+    margin-top:18px;
+  }
+
+  h1.name{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:clamp(58px, 15vw, 96px);
+    line-height:.95;
+    color:var(--rose-deep);
+    margin:14px 0 6px;
+    letter-spacing:.01em;
+    text-shadow: 0 1px 0 rgba(255,255,255,.6);
+  }
+
+  .subtitle{
+    font-family:'Marcellus', serif;
+    font-size:14px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:6px;
+  }
+
+  /* portrait */
+  .portrait-wrap{
+    display:flex;
+    justify-content:center;
+    margin:38px 0 8px;
+  }
+  .portrait{
+    position:relative;
+    width:min(78vw, 300px);
+  }
+  .portrait-frame{
+    position:relative;
+    width:100%;
+    aspect-ratio:3/4;
+    border-radius:50% 50% 4px 4px / 40% 40% 4px 4px;
+    overflow:hidden;
+    box-shadow:0 30px 55px -22px rgba(193,123,138,.55);
+    border:1px solid var(--rose-line);
+    background:var(--blush);
+  }
+  .portrait-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center 18%;
+    display:block;
+    filter:saturate(1.02) contrast(1.02);
+  }
+  .portrait-frame::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    box-shadow:inset 0 0 0 8px var(--cream), inset 0 0 0 9px var(--gold-soft);
+    pointer-events:none;
+  }
+
+  /* invitation card */
+  .card{
+    margin-top:56px;
+    background:linear-gradient(180deg, #ffffff, var(--cream) 90%);
+    border:1px solid var(--rose-line);
+    border-radius:2px;
+    padding:52px 34px;
+    position:relative;
+    box-shadow:0 30px 60px -30px rgba(193,123,138,.35);
+  }
+  .card::before, .card::after{
+    content:'';
+    position:absolute;
+    width:26px; height:26px;
+    border:1.5px solid var(--gold-soft);
+  }
+  .card::before{ top:10px; left:10px; border-right:none; border-bottom:none; }
+  .card::after{ bottom:10px; right:10px; border-left:none; border-top:none; }
+
+  .invite-text{
+    text-align:center;
+    font-family:'Cormorant Garamond', serif;
+    font-size:23px;
+    line-height:1.65;
+    color:var(--ink);
+  }
+  .invite-text .accent{
+    font-style:italic;
+    color:var(--rose-deep);
+  }
+
+  /* countdown */
+  .countdown{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    margin:44px auto 8px;
+    flex-wrap:wrap;
+  }
+  .count-box{
+    width:76px;
+    text-align:center;
+  }
+  .count-num{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:34px;
+    color:var(--rose-deep);
+    background:var(--blush);
+    border:1px solid var(--rose-line);
+    border-radius:50%;
+    width:76px; height:76px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .count-label{
+    margin-top:8px;
+    font-family:'Marcellus', serif;
+    font-size:10px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* details */
+  .details{
+    margin-top:60px;
+  }
+  .detail-row{
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+    padding:22px 0;
+    border-bottom:1px solid var(--blush-deep);
+  }
+  .detail-row:last-child{ border-bottom:none; }
+  .detail-icon{
+    flex:0 0 auto;
+    width:38px; height:38px;
+    border-radius:50%;
+    background:var(--blush);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .detail-icon svg{ width:18px; height:18px; stroke:var(--rose-deep); }
+  .detail-label{
+    font-family:'Marcellus', serif;
+    font-size:10.5px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:4px;
+  }
+  .detail-value{
+    font-family:'Cormorant Garamond', serif;
+    font-size:24px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .detail-sub{
+    font-family:'Cardo', serif;
+    font-size:15px;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+
+  /* map button */
+  .map-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-top:16px;
+    text-decoration:none;
+    background:var(--rose-deep);
+    color:#fff9f6;
+    font-family:'Marcellus', serif;
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    padding:16px 20px;
+    border-radius:2px;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    box-shadow:0 14px 26px -14px rgba(193,123,138,.6);
+  }
+  .map-btn:hover{
+    background:#b56776;
+    transform:translateY(-2px);
+    box-shadow:0 18px 32px -14px rgba(193,123,138,.75);
+  }
+  .map-btn svg{ width:16px; height:16px; }
+
+  footer{
+    text-align:center;
+    margin-top:70px;
+  }
+  footer .word{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:19px;
+    color:var(--ink-soft);
+  }
+  footer .names{
+    margin-top:10px;
+    font-family:'Marcellus', serif;
+    font-size:12px;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--rose-deep);
+  }
+
+  /* music control */
+  .music-btn{
+    position:fixed;
+    bottom:22px;
+    right:22px;
+    z-index:10;
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:var(--rose-deep);
+    border:1px solid var(--rose-line);
+    box-shadow:0 14px 30px -12px rgba(193,123,138,.65);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:transform .25s ease, background .25s ease;
+  }
+  .music-btn:hover{ transform:scale(1.06); background:#b56776; }
+  .music-btn .bars{ display:flex; align-items:flex-end; gap:2.5px; height:16px; }
+  .music-btn .bars span{
+    display:block;
+    width:2.5px;
+    background:#fff9f6;
+    border-radius:2px;
+    animation:eq 1s ease-in-out infinite;
+  }
+  .music-btn .bars span:nth-child(1){ height:6px; animation-delay:0s; }
+  .music-btn .bars span:nth-child(2){ height:14px; animation-delay:.15s; }
+  .music-btn .bars span:nth-child(3){ height:9px; animation-delay:.3s; }
+  .music-btn .bars span:nth-child(4){ height:16px; animation-delay:.45s; }
+  .music-btn.paused .bars span{ animation-play-state:paused; height:4px !important; }
+  @keyframes eq{
+    0%, 100%{ transform:scaleY(.4); }
+    50%{ transform:scaleY(1); }
+  }
+
+  @media (max-width:420px){
+    .count-box, .count-num{ width:62px; height:62px; }
+    .count-num{ font-size:26px; }
+    .card{ padding:40px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" src="assets/music.mp3" loop preload="auto"></audio>
+<div class="music-btn" id="musicBtn" aria-label="Включить/выключить музыку">
+  <div class="bars"><span></span><span></span><span></span><span></span></div>
+</div>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow fade d1">Кыз Узатуу</div>
+    <div class="kicker fade d2">С любовью приглашаем вас разделить с нами</div>
+    <h1 class="name fade d3">Бегимай</h1>
+    <div class="subtitle fade d4">08 сентября 2026</div>
+
+    <div class="ornament d5">
+      <span class="line"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#c9a15a" stroke-width="1.2">
+        <path d="M12 3c2 3 5 4 8 4-2 3-2 7 0 10-3 0-6 1-8 4-2-3-5-4-8-4 2-3 2-7 0-10 3 0 6-1 8-4Z"/>
+      </svg>
+      <span class="line"></span>
+    </div>
+  </header>
+
+  <div class="portrait-wrap fade d5">
+    <div class="portrait">
+      <div class="portrait-frame">
+        <img src="assets/begimai.jpeg" alt="Бегимай">
+      </div>
+    </div>
+  </div>
+
+  <div class="card fade d6">
+    <p class="invite-text">
+      В этот вечер наша <span class="accent">Бегимай</span> оставит за спиной
+      один важный этап своей жизни и сделает шаг навстречу новому.<br><br>
+      Пусть этот путь будет светлым, счастливым и наполненным любовью.<br><br>
+      А мы хотим, чтобы в этот день рядом были именно вы.
+    </p>
+
+    <div class="countdown" id="countdown">
+      <div class="count-box"><div class="count-num" id="days">00</div><div class="count-label">дней</div></div>
+      <div class="count-box"><div class="count-num" id="hours">00</div><div class="count-label">часов</div></div>
+      <div class="count-box"><div class="count-num" id="mins">00</div><div class="count-label">минут</div></div>
+      <div class="count-box"><div class="count-num" id="secs">00</div><div class="count-label">секунд</div></div>
+    </div>
+  </div>
+
+  <div class="details">
+
+    <div class="detail-row fade d1">
+      <div class="detail-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      </div>
+      <div>
+        <div class="detail-label">Дата и время</div>
+        <div class="detail-value">8 сентября, 15:00</div>
+        <div class="detail-sub">Вторник</div>
+      </div>
+    </div>
+
+    <div class="detail-row fade d2">
+      <div class="detail-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10c0 5.5 7 11 8 11s8-5.5 8-11a8 8 0 1 0-16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      </div>
+      <div>
+        <div class="detail-label">Место проведения</div>
+        <div class="detail-value">Ресторан «Мурас»</div>
+        <div class="detail-sub">ул. Боконбаева, Бишкек</div>
+      </div>
+    </div>
+
+    <a class="map-btn fade d3" href="https://2gis.kg/bishkek/geo/70000001072104979/76.987169,42.119713" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l-5 2V6l5-2 6 2 5-2v14l-5 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>
+      Посмотреть на карте 2ГИС
+    </a>
+
+  </div>
+
+  <footer class="fade d4">
+    <div class="word">До встречи на нашем особенном вечере!</div>
+    <div class="names">Семья Бегимай</div>
+  </footer>
+
+</div>
+
+<script>
+  // floating petals
+  const wrap = document.body;
+  const petalCount = 14;
+  for(let i=0;i<petalCount;i++){
+    const p = document.createElement('div');
+    p.className='petal';
+    const size = 10 + Math.random()*14;
+    p.style.left = Math.random()*100+'vw';
+    p.style.width = size+'px';
+    p.style.height = size+'px';
+    p.style.setProperty('--drift', (Math.random()*80-40)+'px');
+    p.style.animationDuration = (10+Math.random()*10)+'s';
+    p.style.animationDelay = (Math.random()*10)+'s';
+    p.innerHTML = `<svg viewBox="0 0 24 24"><path fill="#e3b3bb" d="M12 2C9 6 4 8 4 13a8 8 0 0 0 16 0c0-5-5-7-8-11Z"/></svg>`;
+    wrap.appendChild(p);
+  }
+
+  // countdown to Sep 8 2026 15:00 Bishkek time (UTC+6)
+  const target = new Date("2026-09-08T15:00:00+06:00").getTime();
+
+  function updateCountdown(){
+    const now = new Date().getTime();
+    const diff = target - now;
+
+    const els = {
+      days: document.getElementById('days'),
+      hours: document.getElementById('hours'),
+      mins: document.getElementById('mins'),
+      secs: document.getElementById('secs')
+    };
+
+    if(diff <= 0){
+      els.days.textContent = '00';
+      els.hours.textContent = '00';
+      els.mins.textContent = '00';
+      els.secs.textContent = '00';
+      return;
+    }
+
+    const days = Math.floor(diff/(1000*60*60*24));
+    const hours = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const mins = Math.floor((diff%(1000*60*60))/(1000*60));
+    const secs = Math.floor((diff%(1000*60))/1000);
+
+    els.days.textContent = String(days).padStart(2,'0');
+    els.hours.textContent = String(hours).padStart(2,'0');
+    els.mins.textContent = String(mins).padStart(2,'0');
+    els.secs.textContent = String(secs).padStart(2,'0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // music: try autoplay, fallback to first-tap start; button always toggles
+  const audio = document.getElementById('bgMusic');
+  const musicBtn = document.getElementById('musicBtn');
+  audio.volume = 0.55;
+
+  function setPlayingUI(isPlaying){
+    musicBtn.classList.toggle('paused', !isPlaying);
+  }
+
+  function tryAutoplay(){
+    const p = audio.play();
+    if(p !== undefined){
+      p.then(() => setPlayingUI(true))
+       .catch(() => {
+          setPlayingUI(false);
+          // browsers blocked autoplay — start on first user interaction anywhere
+          const startOnce = () => {
+            audio.play().then(() => setPlayingUI(true)).catch(()=>{});
+            document.removeEventListener('click', startOnce);
+            document.removeEventListener('touchstart', startOnce);
+          };
+          document.addEventListener('click', startOnce, { once:true });
+          document.addEventListener('touchstart', startOnce, { once:true });
+       });
+    }
+  }
+
+  window.addEventListener('load', tryAutoplay);
+
+  musicBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if(audio.paused){
+      audio.play().then(() => setPlayingUI(true)).catch(()=>{});
+    } else {
+      audio.pause();
+      setPlayingUI(false);
+    }
+  });
+</script>
+
+</body>
+</html>
